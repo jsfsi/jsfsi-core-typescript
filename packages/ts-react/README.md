@@ -95,7 +95,7 @@ The package ships three layers you can pick from:
 
 1. `AuthProvider<TUser>` / `useAuth<TUser>()` — generic context that wraps any `AuthService<TUser>` and manages `loading` + `currentUser`.
 2. `AuthenticationAdapter<TUser extends User>` — default `AuthService<TUser>` implementation that delegates to an injected `AuthClient<TUser>`.
-3. `FirebaseClient` — default `AuthClient<User>` backed by `firebase/compat/auth`.
+3. `FirebaseClient` — default `AuthClient<User>` backed by `firebase/compat/auth`. Its Google sign-in always opens Google's account chooser (`prompt: 'select_account'`), so after `signOut()` the next person can pick or add a different Google account instead of being signed in again as the last one.
 
 Use them together, or replace any layer with your own.
 

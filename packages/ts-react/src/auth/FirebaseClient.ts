@@ -67,6 +67,7 @@ export class FirebaseClient implements AuthClient<User> {
 
     this.auth = firebase.auth();
     this.googleProvider = new firebase.auth.GoogleAuthProvider();
+    this.googleProvider.setCustomParameters({ prompt: 'select_account' });
 
     return this;
   }

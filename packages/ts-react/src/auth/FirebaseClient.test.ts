@@ -34,6 +34,15 @@ describe('FirebaseClient', () => {
       expect(firebase.initializeApp).toHaveBeenCalledTimes(1);
       expect(firebase.initializeApp).toHaveBeenCalledWith(config);
     });
+
+    it('asks Google to show its account chooser on every sign-in', () => {
+      const setCustomParameters = vi.spyOn(firebase.auth.GoogleAuthProvider.prototype, 'setCustomParameters');
+
+      new FirebaseClient(config).initialize();
+
+      expect(setCustomParameters).toHaveBeenCalledTimes(1);
+      expect(setCustomParameters).toHaveBeenCalledWith({ prompt: 'select_account' });
+    });
   });
 
   describe('signOut', () => {
