@@ -30,6 +30,8 @@ npm run build --workspace=@jsfsi-core/ts-crossplatform
 npm run test --workspace=@jsfsi-core/template-rest-api
 ```
 
+Updating dependencies and Node.js/npm: follow `.claude/commands/update-deps.md` (`/update-deps`). Pin npm to the version bundled with the chosen Node release, not the latest npm.
+
 ## Architecture
 
 ### Layers (dependency flows downward only)
