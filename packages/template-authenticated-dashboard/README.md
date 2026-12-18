@@ -556,8 +556,8 @@ async function signIn(email, password) {
 
 ### Prerequisites
 
-- Node.js 26.7.0
-- npm 11.19.0
+- Node.js 26.15.1
+- npm 11.21.3
 - Firebase project (for authentication)
 
 ### Installation

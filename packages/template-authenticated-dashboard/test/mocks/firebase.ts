@@ -2,7 +2,9 @@ import { mock } from '@jsfsi-core/ts-crossplatform';
 import firebase from 'firebase/compat/app';
 import { vi } from 'vitest';
 
-class GoogleAuthProviderMock {}
+class GoogleAuthProviderMock {
+  setCustomParameters = vi.fn();
+}
 
 const sendEmailVerificationMock = vi.fn().mockResolvedValue(undefined);
 const reloadMock = vi.fn().mockResolvedValue(undefined);

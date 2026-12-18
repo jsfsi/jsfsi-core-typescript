@@ -3,15 +3,7 @@ import safeStringify from 'fast-safe-stringify';
 import { type ConsoleLogMethod, type Logger, type LogLevel, LogLevelToConsoleMethodMap } from './Logger';
 
 type GCPLogSeverity =
-  | 'DEFAULT'
-  | 'DEBUG'
-  | 'INFO'
-  | 'NOTICE'
-  | 'WARNING'
-  | 'ERROR'
-  | 'CRITICAL'
-  | 'ALERT'
-  | 'EMERGENCY';
+  'DEFAULT' | 'DEBUG' | 'INFO' | 'NOTICE' | 'WARNING' | 'ERROR' | 'CRITICAL' | 'ALERT' | 'EMERGENCY';
 
 type GCPLogMessage<T> = {
   textPayload?: string;
