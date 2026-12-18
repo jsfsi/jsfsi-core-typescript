@@ -3,11 +3,7 @@ import type { DataSource, EntityManager, EntityTarget, ObjectLiteral, Repository
 import type { TransactionalEntity } from './TransactionalEntity';
 
 type LockMode =
-  | 'pessimistic_read'
-  | 'pessimistic_write'
-  | 'dirty_read'
-  | 'pessimistic_partial_write'
-  | 'pessimistic_write_or_fail';
+  'pessimistic_read' | 'pessimistic_write' | 'dirty_read' | 'pessimistic_partial_write' | 'pessimistic_write_or_fail';
 
 export abstract class TransactionalRepository implements TransactionalEntity<TransactionalRepository> {
   private em?: EntityManager;

@@ -349,7 +349,7 @@ describe('HttpSafeClient', () => {
         expect(result).toEqual(
           Fail(
             new TestFailure({
-              error: { error: 'Moved Permanently' },
+              error: { message: 'Moved Permanently' },
               metadata: {
                 status: 301,
                 statusText: 'Moved Permanently',

@@ -1,6 +1,5 @@
 import type { InputHTMLAttributes } from 'react';
 import { type FieldError, type FieldValues, type Path, useFormContext } from 'react-hook-form';
-import { useTranslation } from 'react-i18next';
 
 import { Input } from '../../input';
 import { cn } from '../../utils';
@@ -26,7 +25,6 @@ export function FormInput<TFieldValues extends FieldValues = FieldValues>({
   required = false,
   ...rest
 }: FormInputProps<TFieldValues>) {
-  const { t } = useTranslation();
   const {
     register,
     formState: { errors },
@@ -44,7 +42,7 @@ export function FormInput<TFieldValues extends FieldValues = FieldValues>({
         required={required}
         aria-invalid={error ? 'true' : 'false'}
       />
-      <ErrorMessage>{error ? t(error.message) : ''}</ErrorMessage>
+      <ErrorMessage>{error?.message ?? ''}</ErrorMessage>
     </div>
   );
 }
