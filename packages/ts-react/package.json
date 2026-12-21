@@ -13,13 +13,16 @@
     ".": {
       "types": "./dist/src/index.d.ts",
       "import": "./dist/index.mjs",
-      "require": "./dist/index.cjs"
+      "require": "./dist/index.cjs",
+      "default": "./dist/index.mjs"
     },
     "./firebase": {
       "types": "./dist/src/firebase/index.d.ts",
       "import": "./dist/firebase.mjs",
-      "require": "./dist/firebase.cjs"
-    }
+      "require": "./dist/firebase.cjs",
+      "default": "./dist/firebase.mjs"
+    },
+    "./package.json": "./package.json"
   },
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
@@ -30,7 +33,7 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "build": "npm run lint && tsc --noEmit && vite build",
+    "build": "npm run lint && tsc --noEmit && vite build && node ../../scripts/check-dist-names.mjs --entry=index --entry=firebase && node ../../scripts/check-dist-no-import.mjs firebase",
     "build:watch": "tsc && (tsc --watch & vite build --watch)",
     "clean": "rm -rf dist && rm -rf node_modules && rm -rf coverage",
     "format": "biome format --write src",
