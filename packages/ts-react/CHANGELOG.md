@@ -16,7 +16,7 @@ Also in this release:
 
 - `firebase` is now an **optional** peer dependency (`peerDependenciesMeta`). Apps that don't use the Firebase helpers no longer need to install it.
 - The package is marked `"sideEffects": false`, so bundlers can drop the exports you don't use.
-- `@jsfsi-core/ts-crossplatform` is now a **peer** dependency (`>=2`) instead of a regular one. Your app and this package share one `Failure` class, so `instanceof` checks on failures keep working. (2.x listed it as a local `file:` path, so a plain install failed with `Cannot find package '@jsfsi-core/ts-crossplatform'`.)
+- `@jsfsi-core/ts-crossplatform` is now a **peer** dependency (`^2`) instead of a regular one. Your app and this package share one `Failure` class, so `instanceof` checks on failures keep working. (2.x listed it as a local `file:` path, so a plain install failed with `Cannot find package '@jsfsi-core/ts-crossplatform'`.)
 - Class and function names are kept in the build (no minification), so `SignInFailure.name` and the other failure names read correctly in logs.
 - `exports` has a `default` condition and exposes `./package.json`.
 
@@ -36,7 +36,7 @@ Also in this release:
    +import { FirebaseClient, type FirebaseConfig } from '@jsfsi-core/ts-react/firebase';
    ```
 
-   Same for `FirebaseAuthenticatedHttpClient`. The subpath needs `"moduleResolution": "bundler"` in your `tsconfig.json` (the default for Vite projects).
+   Same for `FirebaseAuthenticatedHttpClient`. The package's type definitions, the root entry and the subpath alike, need `"moduleResolution": "bundler"` in your `tsconfig.json` (the default for Vite projects).
 
 3. Install `@jsfsi-core/ts-crossplatform` alongside, if your app doesn't depend on it already:
 

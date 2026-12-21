@@ -31,7 +31,7 @@ npm install firebase
 | `@jsfsi-core/ts-react` | Everything except the Firebase helpers |
 | `@jsfsi-core/ts-react/firebase` | `FirebaseClient`, `FirebaseConfig`, `FirebaseAuthenticatedHttpClient` (needs `firebase`) |
 
-The subpath needs `"moduleResolution": "bundler"` in your `tsconfig.json` (the default for Vite projects).
+The package's type definitions, the root entry and the subpath alike, need `"moduleResolution": "bundler"` in your `tsconfig.json` (the default for Vite projects).
 
 Upgrading from v2? See the [changelog](./CHANGELOG.md#301).
 

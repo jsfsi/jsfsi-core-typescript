@@ -44,7 +44,7 @@
     "test:watch": "vitest"
   },
   "peerDependencies": {
-    "@jsfsi-core/ts-crossplatform": ">=2",
+    "@jsfsi-core/ts-crossplatform": "^2",
     "dequal": ">=2",
     "firebase": ">=12",
     "inversify": ">=7",
