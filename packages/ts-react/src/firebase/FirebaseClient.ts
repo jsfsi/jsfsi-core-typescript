@@ -2,14 +2,14 @@ import { Fail, Ok, type Result } from '@jsfsi-core/ts-crossplatform';
 import firebase from 'firebase/compat/app';
 import 'firebase/compat/auth';
 
-import type { AuthClient } from './AuthenticationAdapter';
-import type { EmailPasswordCredentials } from './AuthProvider';
-import { EmailVerificationFailure } from './EmailVerificationFailure';
-import { PasswordResetEmailFailure } from './PasswordResetEmailFailure';
-import { ReloadUserFailure } from './ReloadUserFailure';
-import { SignInFailure } from './SignInFailure';
-import { SignUpFailure } from './SignUpFailure';
-import type { User } from './User';
+import type { AuthClient } from '../auth/AuthenticationAdapter';
+import type { EmailPasswordCredentials } from '../auth/AuthProvider';
+import { EmailVerificationFailure } from '../auth/EmailVerificationFailure';
+import { PasswordResetEmailFailure } from '../auth/PasswordResetEmailFailure';
+import { ReloadUserFailure } from '../auth/ReloadUserFailure';
+import { SignInFailure } from '../auth/SignInFailure';
+import { SignUpFailure } from '../auth/SignUpFailure';
+import type { User } from '../auth/User';
 
 export type FirebaseConfig = {
   apiKey: string;

@@ -2,7 +2,7 @@ import { Fail, Ok } from '@jsfsi-core/ts-crossplatform';
 import firebase from 'firebase/compat/app';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { EmailVerificationFailure } from './EmailVerificationFailure';
+import { EmailVerificationFailure } from '../auth/EmailVerificationFailure';
 import { FirebaseClient, type FirebaseConfig } from './FirebaseClient';
 
 const config: FirebaseConfig = {

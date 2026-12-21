@@ -14,7 +14,16 @@ npm install @jsfsi-core/ts-react
 npm install react react-dom inversify react-router-dom react-hook-form dequal firebase
 ```
 
-`firebase` is only required if you use the bundled `FirebaseClient`. The package externalizes `firebase/*` at build time, so it stays out of your app bundle unless you actually import it.
+`firebase` is an optional peer dependency: install it only if you use the Firebase helpers from `@jsfsi-core/ts-react/firebase`. The root entry never imports Firebase, and the package is marked `"sideEffects": false`, so apps that don't import the subpath carry no Firebase code.
+
+### Entry points
+
+| Import | Contains |
+|--------|----------|
+| `@jsfsi-core/ts-react` | Everything except the Firebase helpers |
+| `@jsfsi-core/ts-react/firebase` | `FirebaseClient`, `FirebaseConfig`, `FirebaseAuthenticatedHttpClient` (needs `firebase`) |
+
+Upgrading from v2? See the [changelog](./CHANGELOG.md#301).
 
 ## Architecture
 
@@ -22,7 +31,7 @@ This package provides **framework-level building blocks** for React applications
 
 - **Dependency Injection** — inversify-based IoC container with React context
 - **Error Handling** — Error boundaries with crashlytics reporting
-- **Authentication** — Generic `AuthProvider<TUser>` + `AuthenticationAdapter<TUser>` + ready-made `FirebaseClient`
+- **Authentication** — Generic `AuthProvider<TUser>` + `AuthenticationAdapter<TUser>` + ready-made `FirebaseClient` (from `@jsfsi-core/ts-react/firebase`)
 - **Theming** — localStorage-persisted theme with system preference detection
 - **Forms** — react-hook-form wrapper with auto-reset
 - **Route Protection** — Authenticated route guards
@@ -109,13 +118,13 @@ Prefer **composition over inheritance** for the domain service. It implements `A
 import {
   AuthenticationAdapter,
   AuthProvider,
-  FirebaseClient,
   IoCContextProvider,
   useInjection,
   type AuthService,
   type EmailPasswordCredentials,
   type User,
 } from '@jsfsi-core/ts-react';
+import { FirebaseClient } from '@jsfsi-core/ts-react/firebase';
 
 // Domain service — composes the adapter, does not extend it.
 export class AuthenticationService implements AuthService<User> {
@@ -245,7 +254,8 @@ The name is intentionally explicit: this class is coupled to `FirebaseClient`, s
 Bind it in your IoC container alongside `FirebaseClient`, extend it in a domain adapter, then resolve that adapter via `useInjection` inside a component. Do **not** hardcode `baseUrl` inside the class — pass it through the constructor (the constructor signature enforces this) so tests can point at a mock server.
 
 ```typescript
-import { FirebaseAuthenticatedHttpClient, FirebaseClient, useInjection } from '@jsfsi-core/ts-react';
+import { useInjection } from '@jsfsi-core/ts-react';
+import { FirebaseAuthenticatedHttpClient, FirebaseClient } from '@jsfsi-core/ts-react/firebase';
 
 // 1. Bind in AppBindings — baseUrl comes from app config via dynamicValue.
 const bindings = [

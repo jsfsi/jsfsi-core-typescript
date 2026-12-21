@@ -1,6 +1,6 @@
 {
   "name": "@jsfsi-core/ts-react",
-  "version": "2.0.12",
+  "version": "3.0.0",
   "description": "React utilities for building applications with hexagonal architecture",
   "repository": {
     "type": "git",
@@ -14,11 +14,17 @@
       "types": "./dist/src/index.d.ts",
       "import": "./dist/index.mjs",
       "require": "./dist/index.cjs"
+    },
+    "./firebase": {
+      "types": "./dist/src/firebase/index.d.ts",
+      "import": "./dist/firebase.mjs",
+      "require": "./dist/firebase.cjs"
     }
   },
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
   "types": "./dist/src/index.d.ts",
+  "sideEffects": false,
   "files": [
     "dist"
   ],
@@ -44,6 +50,11 @@
     "react-dom": ">=18",
     "react-hook-form": ">=7",
     "react-router-dom": ">=6"
+  },
+  "peerDependenciesMeta": {
+    "firebase": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@testing-library/dom": "10.4.2",

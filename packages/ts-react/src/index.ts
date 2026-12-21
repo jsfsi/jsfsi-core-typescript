@@ -8,9 +8,6 @@ export type {
 } from './auth/AuthProvider';
 export { AuthProvider, useAuth } from './auth/AuthProvider';
 export { EmailVerificationFailure } from './auth/EmailVerificationFailure';
-export { FirebaseAuthenticatedHttpClient } from './auth/FirebaseAuthenticatedHttpClient';
-export type { FirebaseConfig } from './auth/FirebaseClient';
-export { FirebaseClient } from './auth/FirebaseClient';
 export { PasswordResetEmailFailure } from './auth/PasswordResetEmailFailure';
 export { ReloadUserFailure } from './auth/ReloadUserFailure';
 export { SignInFailure } from './auth/SignInFailure';

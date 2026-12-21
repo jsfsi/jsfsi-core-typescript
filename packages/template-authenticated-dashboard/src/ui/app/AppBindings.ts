@@ -1,10 +1,5 @@
-import {
-  AuthenticationAdapter,
-  type BindingType,
-  FirebaseClient,
-  type FirebaseConfig,
-  type User,
-} from '@jsfsi-core/ts-react';
+import { AuthenticationAdapter, type BindingType, type User } from '@jsfsi-core/ts-react';
+import { FirebaseClient, type FirebaseConfig } from '@jsfsi-core/ts-react/firebase';
 
 import { configuration } from '../../ConfigurationService';
 import { AuthenticationService } from '../../domain/services/AuthenticationService';
