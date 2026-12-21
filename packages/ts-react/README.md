@@ -11,10 +11,18 @@ npm install @jsfsi-core/ts-react
 ### Peer Dependencies
 
 ```bash
-npm install react react-dom inversify react-router-dom react-hook-form dequal firebase
+npm install @jsfsi-core/ts-crossplatform react react-dom inversify react-router-dom react-hook-form dequal
 ```
 
-`firebase` is an optional peer dependency: install it only if you use the Firebase helpers from `@jsfsi-core/ts-react/firebase`. The root entry never imports Firebase, and the package is marked `"sideEffects": false`, so apps that don't import the subpath carry no Firebase code.
+`@jsfsi-core/ts-crossplatform` is a peer dependency so that your app and this package share one `Failure` class (`instanceof` checks keep working).
+
+If you use the Firebase helpers from `@jsfsi-core/ts-react/firebase`, also install `firebase`:
+
+```bash
+npm install firebase
+```
+
+`firebase` is an optional peer dependency. The root entry never imports Firebase, and the package is marked `"sideEffects": false`, so apps that don't import the subpath carry no Firebase code.
 
 ### Entry points
 
@@ -22,6 +30,8 @@ npm install react react-dom inversify react-router-dom react-hook-form dequal fi
 |--------|----------|
 | `@jsfsi-core/ts-react` | Everything except the Firebase helpers |
 | `@jsfsi-core/ts-react/firebase` | `FirebaseClient`, `FirebaseConfig`, `FirebaseAuthenticatedHttpClient` (needs `firebase`) |
+
+The subpath needs `"moduleResolution": "bundler"` in your `tsconfig.json` (the default for Vite projects).
 
 Upgrading from v2? See the [changelog](./CHANGELOG.md#301).
 
