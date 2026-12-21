@@ -26,7 +26,8 @@
   "types": "./dist/src/index.d.ts",
   "sideEffects": false,
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "npm run lint && tsc --noEmit && vite build",
