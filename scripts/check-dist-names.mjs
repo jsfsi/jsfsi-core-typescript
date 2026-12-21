@@ -2,18 +2,25 @@
 // Consumers log `Failure.name` and `Logger` contexts built from `Class.name`, so a renamed
 // `NetworkFailure` would show up in production logs as a one-letter identifier.
 //
-// Usage (from a package directory): node ../../scripts/check-dist-names.mjs [InternalClassName...]
+// Usage (from a package directory):
+//   node ../../scripts/check-dist-names.mjs [--entry=<name>...] [InternalClassName...]
+// Checks dist/<entry>.cjs and dist/<entry>.mjs for every --entry (default: index).
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const distDirectory = path.resolve(process.cwd(), 'dist');
-const bundles = {
-  cjs: path.join(distDirectory, 'index.cjs'),
-  mjs: path.join(distDirectory, 'index.mjs'),
-};
-const internalClassNames = process.argv.slice(2);
+const entryFlag = '--entry=';
+const cliArguments = process.argv.slice(2);
+const entryNames = cliArguments
+  .filter((argument) => argument.startsWith(entryFlag))
+  .map((argument) => argument.slice(entryFlag.length));
+const internalClassNames = cliArguments.filter((argument) => !argument.startsWith(entryFlag));
+const bundles = (entryNames.length > 0 ? entryNames : ['index']).flatMap((entryName) => [
+  [`${entryName}.cjs`, path.join(distDirectory, `${entryName}.cjs`)],
+  [`${entryName}.mjs`, path.join(distDirectory, `${entryName}.mjs`)],
+]);
 
 const loadExports = async (format, file) =>
   format === 'cjs' ? createRequire(import.meta.url)(file) : import(pathToFileURL(file).href);
@@ -31,20 +38,20 @@ const findMissingInternalClasses = (source) =>
 
 const problems = [];
 
-for (const [format, file] of Object.entries(bundles)) {
-  const moduleExports = await loadExports(format, file);
+for (const [bundleName, file] of bundles) {
+  const moduleExports = await loadExports(path.extname(bundleName).slice(1), file);
   const renamedExports = findRenamedExports(moduleExports);
   const missingInternalClasses = findMissingInternalClasses(readFileSync(file, 'utf8'));
   const exportedFunctions = Object.values(moduleExports).filter((value) => typeof value === 'function');
 
   if (exportedFunctions.length === 0) {
-    problems.push(`${format}: no exported classes or functions found`);
+    problems.push(`${bundleName}: no exported classes or functions found`);
   }
   if (renamedExports.length > 0) {
-    problems.push(`${format}: exports renamed in bundle: ${renamedExports.join(', ')}`);
+    problems.push(`${bundleName}: exports renamed in bundle: ${renamedExports.join(', ')}`);
   }
   if (missingInternalClasses.length > 0) {
-    problems.push(`${format}: internal classes renamed in bundle: ${missingInternalClasses.join(', ')}`);
+    problems.push(`${bundleName}: internal classes renamed in bundle: ${missingInternalClasses.join(', ')}`);
   }
 }
 

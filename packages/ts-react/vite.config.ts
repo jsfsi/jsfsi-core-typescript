@@ -7,14 +7,19 @@ export default defineConfig({
     react(),
     dts({
       insertTypesEntry: true,
+      entryRoot: '.',
+      exclude: ['**/*.test.ts', '**/*.test.tsx', 'test/**', 'vite.config.ts', 'vitest.config.ts'],
     }),
   ],
   build: {
+    minify: false,
     emptyOutDir: true,
     lib: {
-      entry: 'src/index.ts',
-      formats: ['es', 'cjs'],
-      fileName: (format) => `index.${format === 'es' ? 'mjs' : 'cjs'}`,
+      entry: {
+        index: 'src/index.ts',
+        firebase: 'src/firebase/index.ts',
+      },
+      fileName: (format, entryName) => `${entryName}.${format === 'es' ? 'mjs' : 'cjs'}`,
     },
     rollupOptions: {
       external: [
@@ -28,9 +33,12 @@ export default defineConfig({
         '@jsfsi-core/ts-crossplatform',
         /^firebase(\/.*)?$/,
       ],
-      output: {
-        globals: {},
-      },
+      // One output per format. Code that both entry points use (e.g. the auth failures) lands in
+      // one shared chunk, so `instanceof` sees one class whichever entry it came from.
+      output: [
+        { format: 'es', globals: {}, chunkFileNames: 'shared-[hash].mjs' },
+        { format: 'cjs', globals: {}, chunkFileNames: 'shared-[hash].cjs' },
+      ],
     },
   },
 });

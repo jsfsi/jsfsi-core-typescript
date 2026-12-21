@@ -9,6 +9,8 @@ on:
       - 'tsconfig.json'
       - 'packages/ts-crossplatform/**'
       - 'packages/ts-react/**'
+      - 'scripts/check-dist-names.mjs'
+      - 'scripts/check-dist-no-import.mjs'
       - '.github/workflows/pr-packages-ts-react.yml'
 
 jobs:
